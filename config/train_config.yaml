@@ -1,0 +1,96 @@
+ # Central training config for ITD (Image Tampering Detection)
+# Adapted from X2-DFD framework for general image tampering detection
+
+paths:
+  # Root folder for training dataset JSONs (CASIA v2 or your custom data)
+  data_dir: "datasets/raw"
+  # All pipeline outputs under logs/
+  results_dir: "logs"
+  # Where to cache downloaded Hugging Face models
+  hf_cache_dir: "weights/hf_cache"
+
+annotations:
+  # Prompt template for generating explanations (no OpenAI API required by default)
+  prompt_file: "datasets/prompts/tampering_prompts.json"
+  # Base LLaVA model; must be downloaded to weights/base/ before training
+  model_path: "weights/base/llava-v1.5-7b"
+  # Training dataset JSONs (relative to paths.data_dir).
+  # Default server layout: /data/sdb/ssh/datasets/CASIAv2/{Au,Tp}
+  # Run: python scripts/prepare_casia.py --root /data/sdb/ssh/datasets/CASIAv2
+  real_files: ["Au.json"]
+  fake_files: ["Tp.json"]
+
+# Multi-expert weak supplies (external experts) used during training merge and inference
+# Scores are P(tampered) in [0,1]. Higher = more likely tampered.
+
+weak_supplies:
+  - provider: noise
+    alias: Noise
+    thresholds: { lo: 0.30, hi: 0.70 }
+    supportive_notes: true
+
+  - provider: jpeg
+    alias: JPEG
+    thresholds: { lo: 0.30, hi: 0.70 }
+    supportive_notes: true
+
+  - provider: edge_boundary
+    alias: Edge/Boundary
+    thresholds: { lo: 0.30, hi: 0.70 }
+    supportive_notes: true
+
+
+
+model:
+  base: "weights/base/llava-v1.5-7b"
+  adapter: ""
+
+infer:
+  # Shared question template for weak merge / tests
+  question_template: "<image>\nIs this image authentic or tampered? And the {alias} score is {score}."
+  temperature: 0.2
+  top_p: 1.0
+  num_beams: 1
+  max_new_tokens: 512
+
+pipeline:
+  test_only: false
+  # Staged pipeline options: annotate, weak, train, test, full
+  default_phase: "full"
+
+training:
+  run_train: true
+  gpus: "0"
+  deepspeed_config: null
+  output_dir: "logs/casia_imd/ckpt/itd-lora"
+  max_train_items: null
+  max_test_items: null
+  vision_tower: "weights/base/clip-vit-large-patch14-336"
+  mm_projector_type: mlp2x_gelu
+  mm_vision_select_layer: -2
+  mm_use_im_start_end: false
+  mm_use_im_patch_token: false
+  image_aspect_ratio: pad
+  group_by_modality_length: true
+  lora_r: 16
+  lora_alpha: 32
+  mm_projector_lr: 2e-5
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 2
+  num_train_epochs: 3
+  dataloader_num_workers: 4
+  model_max_length: 2048
+  learning_rate: 2e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  lr_scheduler_type: cosine
+  logging_steps: 10
+  gradient_checkpointing: true
+  ddp_find_unused_parameters: false
+  report_to: none
+  # Whether to include expert scores in training questions and add supportive notes
+  train_with_scores: true
+  # Whether to use bf16 (recommended for Ampere/Ada GPUs like RTX 4090)
+  bf16: true
+  tf32: true

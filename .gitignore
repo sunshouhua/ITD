@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs and outputs
+logs/
+*.log
+
+# Weights (large files)
+weights/base/*
+weights/checkpoints/*
+weights/hf_cache/*
+!weights/base/.gitkeep
+!weights/checkpoints/.gitkeep
+
+# Datasets (do not commit large image datasets)
+datasets/raw/*
+!datasets/raw/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ITD specific
+logs/eval/
+logs/datasets/
+logs/ckpt/
+*.bak
+
+# Local source dependencies (LLaVA fallback for domestic network)
+deps/llava/
+deps/LLaVA/
+

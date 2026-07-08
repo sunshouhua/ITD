@@ -1,0 +1,73 @@
+{
+  "Description": "ITD prompt templates for image tampering detection. No OpenAI API is required; all prompts are rule-based.",
+  "strong_features": {
+    "authentic": [
+      "consistent lighting and shadows across the scene",
+      "natural texture and color transitions",
+      "coherent object boundaries and perspective",
+      "uniform noise pattern across the image"
+    ],
+    "tampered": [
+      "inconsistent lighting or shadow direction",
+      "visible edge discontinuities along object boundaries",
+      "texture or color mismatch between regions",
+      "noise inconsistency across different regions",
+      "JPEG block artifacts or double compression signs"
+    ]
+
+  },
+  "prompt_templates": {
+    "authentic": [
+      "This image appears authentic because the lighting, shadows, and textures are consistent throughout the scene.",
+      "This image appears authentic because the object boundaries are natural and the noise pattern is uniform.",
+      "This image appears authentic because the perspective and color transitions look coherent and no editing traces are visible.",
+      "This image appears authentic because the overall visual consistency suggests it has not been manipulated."
+    ],
+    "tampered": [
+      "This image appears tampered because there are visible edge discontinuities and inconsistent object boundaries.",
+      "This image appears tampered because the lighting and shadow directions are inconsistent across regions.",
+      "This image appears tampered because the texture and color do not match naturally between areas.",
+      "This image appears tampered because the noise pattern varies significantly across the image.",
+      "This image appears tampered because JPEG block artifacts and recompression signs are present."
+    ]
+
+  },
+  "mfa_questions": [
+    {
+      "feature": "lighting_consistency",
+      "question": "Is the lighting in this image consistent across all objects?"
+    },
+    {
+      "feature": "shadow_consistency",
+      "question": "Do the shadows in this image point in a consistent direction?"
+    },
+    {
+      "feature": "texture_consistency",
+      "question": "Are the textures in this image uniform and natural?"
+    },
+    {
+      "feature": "color_consistency",
+      "question": "Do the colors in different regions of this image match naturally?"
+    },
+    {
+      "feature": "edge_discontinuity",
+      "question": "Are there obvious edge discontinuities or unnatural boundaries in this image?"
+    },
+    {
+      "feature": "noise_consistency",
+      "question": "Is the noise level consistent across this image?"
+    },
+    {
+      "feature": "jpeg_artifacts",
+      "question": "Are there visible JPEG compression artifacts or block boundaries in this image?"
+    },
+    {
+      "feature": "perspective_coherence",
+      "question": "Does the perspective in this image look coherent and realistic?"
+    },
+    {
+      "feature": "object_scale",
+      "question": "Do the objects in this image have consistent and realistic scales?"
+    }
+  ]
+}

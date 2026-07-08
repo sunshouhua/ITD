@@ -1,0 +1,35 @@
+# Core scientific Python
+# PyTorch is installed by install.sh with CUDA 12.4 wheels.
+torch>=2.0.0,<2.5.0
+torchvision>=0.15.0,<0.20.0
+numpy>=1.24.0,<2.0.0
+scipy>=1.9.0
+scikit-learn>=1.2.0
+Pillow>=9.0.0
+opencv-python>=4.5.0
+
+# Transformers and training
+transformers>=4.31.0,<4.40.0
+accelerate>=0.20.0
+peft>=0.4.0
+sentencepiece>=0.1.99
+protobuf>=3.20.0
+
+# LLaVA is installed by install.sh (pip mirror first, then local deps/llava fallback).
+# Do NOT use a GitHub URL here to avoid external network access in domestic China.
+
+# Utilities
+pyyaml>=6.0
+tqdm>=4.65.0
+huggingface_hub>=0.16.0
+
+# Optional: explanation metrics (install on server if needed)
+# nltk>=3.8
+# rouge>=1.0.1
+# pycocoevalcap>=1.2
+
+# Optional: flash attention 2 for faster training on Ampere/Ada GPUs
+# Must be installed separately after PyTorch: pip install flash-attn --no-build-isolation
+# flash-attn>=2.3.0
+
+

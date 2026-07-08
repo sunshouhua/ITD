@@ -1,0 +1,34 @@
+paths:
+  results_dir: "logs/exp_ft_experts"
+  hf_cache_dir: "weights/hf_cache"
+
+weak_supplies:
+  - provider: noise
+    alias: Noise
+    thresholds: { lo: 0.30, hi: 0.70 }
+
+  - provider: jpeg
+    alias: JPEG
+    thresholds: { lo: 0.30, hi: 0.70 }
+
+  - provider: edge_boundary
+    alias: Edge/Boundary
+    thresholds: { lo: 0.30, hi: 0.70 }
+
+model:
+  base: "weights/base/llava-v1.5-7b"
+  adapter: "logs/casia_imd/ckpt/itd-lora"
+
+infer:
+  inputs:
+    - "datasets/raw/NC2016_Au.json"
+    - "datasets/raw/NC2016_Tp.json"
+  question_template: "<image>\nIs this image authentic or tampered? And the {alias} score is {score}."
+  temperature: 0.2
+  top_p: 1.0
+  num_beams: 1
+  max_new_tokens: 512
+  score_mode: "logits"
+  score_temperature: 5.0
+  use_entropy_penalty: true
+  verbose: false
